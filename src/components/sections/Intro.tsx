@@ -35,7 +35,7 @@ export function Intro() {
             WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%)",
           }}
         >
-          <Photo src={intro.photo} alt={`${groom.name} · ${bride.name}`} sizes="(max-width: 430px) 100vw, 430px" priority />
+          <Photo src={intro.photo} alt={`${groom.name} · ${bride.name}`} sizes="(max-width: 430px) 100vw, 430px" priority className="object-[50%_22%]" />
         </div>
 
         <h1 className="mt-3 flex items-center justify-center gap-3 font-script text-[36px] leading-tight">
