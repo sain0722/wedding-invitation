@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Noto_Sans_KR, Pinyon_Script } from "next/font/googl
 import type { ReactNode } from "react";
 import { invitation } from "@/config/invitation";
 import { siteUrl } from "@/lib/env";
+import { versionedImage } from "@/lib/og-image";
 import "./globals.css";
 
 // 모두 SIL Open Font License 로 공개된 폰트입니다 (상업 이용 가능).
@@ -17,6 +18,7 @@ const serif = Cormorant_Garamond({
 const korean = Noto_Sans_KR({ weight: ["300", "400", "500"], subsets: ["latin"], variable: "--font-kr", display: "swap" });
 
 const { meta } = invitation;
+const previewImage = versionedImage(meta.image);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -27,13 +29,13 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     title: meta.title,
     description: meta.description,
-    images: [{ url: meta.image, width: 1200, height: 630, alt: meta.title }],
+    images: [{ url: previewImage, width: 1200, height: 630, alt: meta.title }],
   },
   twitter: {
     card: "summary_large_image",
     title: meta.title,
     description: meta.description,
-    images: [meta.image],
+    images: [previewImage],
   },
   // 개인 청첩장이므로 검색 엔진에 노출하지 않습니다.
   robots: { index: false, follow: false },

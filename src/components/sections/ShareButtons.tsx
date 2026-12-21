@@ -12,6 +12,11 @@ export function ShareButtons() {
 
   const pageUrl = () => window.location.origin + window.location.pathname;
 
+  // 페이지에 적힌 미리보기 주소(버전 꼬리표 포함)를 그대로 씁니다.
+  const previewImageUrl = () =>
+    document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.content ??
+    new URL(meta.image, window.location.origin).toString();
+
   const copyLink = async () => {
     toast((await copyText(pageUrl())) ? "청첩장 주소가 복사되었습니다" : "복사하지 못했습니다");
   };
@@ -37,7 +42,7 @@ export function ShareButtons() {
         content: {
           title: meta.title,
           description: meta.description,
-          imageUrl: new URL(meta.image, window.location.origin).toString(),
+          imageUrl: previewImageUrl(),
           link: { mobileWebUrl: url, webUrl: url },
         },
         buttons: [{ title: closing.shareButtonLabel, link: { mobileWebUrl: url, webUrl: url } }],
