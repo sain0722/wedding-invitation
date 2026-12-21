@@ -35,7 +35,7 @@ export const invitation: InvitationConfig = {
 
   // 카카오톡·문자 미리보기
   meta: {
-    title: "이도윤 ♥ 서하린 결혼합니다",
+    title: "한상후 ♥ 윤지은 결혼합니다",
     description: "2027년 5월 22일 토요일 오후 1시 · 더 화이트 가든 3층 그랜드홀",
     image: "/images/og.jpg",
   },
@@ -51,22 +51,22 @@ export const invitation: InvitationConfig = {
   },
 
   groom: {
-    name: "이도윤",
-    englishName: "Doyun",
+    name: "한상후",
+    englishName: "Sanghu",
     relation: "아들",
     phone: "010-0000-0001",
-    father: { name: "이정호", phone: "010-0000-0002" },
+    father: { name: "한정호", phone: "010-0000-0002" },
     mother: { name: "김미숙", phone: "010-0000-0003" },
     photo: "/images/groom.jpg",
     intro: ["늘 같은 자리에서", "함께 웃는 사람"],
   },
 
   bride: {
-    name: "서하린",
-    englishName: "Harin",
+    name: "윤지은",
+    englishName: "Jieun",
     relation: "딸",
     phone: "010-0000-0004",
-    father: { name: "서영민", phone: "010-0000-0005" },
+    father: { name: "윤영민", phone: "010-0000-0005" },
     mother: { name: "박은주", phone: "010-0000-0006" },
     photo: "/images/bride.jpg",
     intro: ["작은 순간도", "소중히 담는 사람"],
@@ -134,7 +134,7 @@ export const invitation: InvitationConfig = {
   },
 
   calendar: {
-    coupleLabel: "도윤 · 하린",
+    coupleLabel: "상후 · 지은",
   },
 
   gallery: {
@@ -199,16 +199,16 @@ export const invitation: InvitationConfig = {
       {
         label: "신랑 측 계좌번호",
         accounts: [
-          { role: "신랑", bank: "가나은행", number: "000-0000-0000-01", holder: "이도윤" },
-          { role: "신랑 아버지", bank: "가나은행", number: "000-0000-0000-02", holder: "이정호" },
+          { role: "신랑", bank: "가나은행", number: "000-0000-0000-01", holder: "한상후" },
+          { role: "신랑 아버지", bank: "가나은행", number: "000-0000-0000-02", holder: "한정호" },
           { role: "신랑 어머니", bank: "다라은행", number: "000-0000-0000-03", holder: "김미숙" },
         ],
       },
       {
         label: "신부 측 계좌번호",
         accounts: [
-          { role: "신부", bank: "다라은행", number: "000-0000-0000-04", holder: "서하린" },
-          { role: "신부 아버지", bank: "가나은행", number: "000-0000-0000-05", holder: "서영민" },
+          { role: "신부", bank: "다라은행", number: "000-0000-0000-04", holder: "윤지은" },
+          { role: "신부 아버지", bank: "가나은행", number: "000-0000-0000-05", holder: "윤영민" },
           { role: "신부 어머니", bank: "다라은행", number: "000-0000-0000-06", holder: "박은주" },
         ],
       },

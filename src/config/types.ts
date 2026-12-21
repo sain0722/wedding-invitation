@@ -113,7 +113,7 @@ export interface InvitationConfig {
   };
 
   calendar: {
-    /** 카운트다운 아래 문구에 쓰는 호칭. 예: "도윤 · 하린" */
+    /** 카운트다운 아래 문구에 쓰는 호칭. 예: "상후 · 지은" */
     coupleLabel: string;
   };
 
