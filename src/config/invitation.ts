@@ -30,7 +30,7 @@ export const invitation: InvitationConfig = {
   },
 
   photos: {
-    grayscale: true, // 컬러 사진을 넣어도 흑백으로 보입니다. 컬러로 보이려면 false
+    grayscale: false, // true 로 바꾸면 컬러 사진도 흑백으로 보입니다.
   },
 
   // 카카오톡·문자 미리보기
