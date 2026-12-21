@@ -62,8 +62,9 @@ Claude 가 알아야 할 구조와 규칙은 `CLAUDE.md` 에 정리되어 있습
 
 ## 준비해야 할 키
 
-모두 **브라우저에 공개되는 키**입니다. `.env.example` 을 `.env.local` 로 복사해 채우고,
-Vercel 에는 Project Settings → Environment Variables 에 같은 이름으로 넣은 뒤 다시 배포합니다.
+모두 **브라우저에 공개되는 키**입니다. 배포에 쓰이는 값은 저장소의 **`.env.production`** 에 적혀 있어 Vercel 에서 따로 설정할 필요가 없습니다
+(Vercel 의 Environment Variables 에 같은 이름을 넣으면 그 값이 우선합니다). 내 컴퓨터에서만 다른 값을 쓰려면 `.env.local` 을 만드세요.
+`.env.production` 에는 공개용 값만 적습니다. Supabase 의 secret / service_role 키와 DB 비밀번호는 절대 넣지 마세요.
 키가 없어도 사이트는 동작하며, 해당 기능만 안내 문구와 함께 꺼진 상태로 보입니다.
 
 | 환경 변수 | 용도 | 없을 때 |

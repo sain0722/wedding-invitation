@@ -9,7 +9,7 @@
 - **내용은 `src/config/invitation.ts` 에만** 둡니다. 이름·날짜·문구·계좌·사진 경로를 컴포넌트에 하드코딩하지 마세요. 새 항목이 필요하면 `src/config/types.ts` 에 타입을 추가하고 설정에서 읽습니다.
 - 섹션 켜기/끄기는 `invitation.sections`, 순서는 `src/app/page.tsx` 의 `SECTIONS` 배열입니다.
 - 날짜 관련 표시(달력, 카운트다운, 영문·한글 날짜)는 `wedding.date` / `wedding.time` 에서 `src/lib/date.ts` 가 계산합니다. 따로 적지 마세요.
-- 비밀값을 커밋하지 않습니다. 환경 변수는 `.env.example` 에 이름만 추가합니다. 브라우저에 노출되는 `NEXT_PUBLIC_*` 에는 공개 키만 넣습니다.
+- 비밀값을 커밋하지 않습니다. 배포용 공개 값(사이트 주소, Supabase URL·publishable 키, 카카오 JavaScript 키)은 커밋되는 `.env.production` 에 있습니다. 여기에 secret / service_role 키나 DB 비밀번호를 넣지 마세요. 새 환경 변수는 `.env.example` 에도 이름을 추가합니다.
 - 참고한 상용 템플릿의 이미지·폰트·장식·캡처를 저장소에 넣지 않습니다. 장식은 `src/components/ui/Ornament.tsx` 에서 코드로 그립니다.
 
 ## 자주 오는 요청과 고칠 곳
