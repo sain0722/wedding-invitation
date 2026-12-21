@@ -45,7 +45,7 @@ Next.js(App Router) + TypeScript + Tailwind CSS, Vercel 배포 기준입니다.
 | `closing.jpg` | 마무리 사진 | 세로 2:3, 1000×1500 이상 | 1 |
 | `og.jpg` | 카카오톡 · 문자 미리보기 | 가로 1200×630 | 1 |
 
-- JPG 권장, 한 장당 1MB 이하면 충분합니다. 화면 크기에 맞는 WebP/AVIF 로 자동 변환됩니다.
+- JPG 권장, 한 장당 1MB 이하면 충분합니다. 배포할 때 화면 크기별 WebP 로 자동 변환됩니다.
 - 컬러 사진을 넣어도 화면에서는 흑백으로 보입니다. 단, **`og.jpg` 는 메신저가 직접 읽으므로 흑백 처리가 되지 않습니다.** 흑백으로 보이고 싶으면 흑백으로 저장해서 넣어 주세요.
 - 인물이 가운데에 오도록 찍힌 사진이 잘림에 유리합니다.
 
@@ -91,6 +91,24 @@ Vercel 에는 Project Settings → Environment Variables 에 같은 이름으로
 
 지도 위치는 `invitation.ts` 의 `wedding.lat`, `wedding.lng` 입니다. 카카오맵에서 장소를 찾아 좌표를 확인해 넣으세요.
 
+## 무료 요금제로 계속 유지하기
+
+Vercel(Hobby)과 Supabase(Free) 무료 요금제만으로 운영하도록 맞춰 두었습니다.
+
+| 걱정되는 점 | 실제 정책 | 이 저장소의 대비 |
+| --- | --- | --- |
+| Vercel 이 기간이 지나면 만료되나? | 아니요. 무료 프로젝트와 `*.vercel.app` 주소는 기간 제한이 없습니다. | 따로 할 일 없음 |
+| Vercel 이미지 변환 무료 한도(월 5,000건)를 넘으면 사진이 깨진다 | 한도를 넘으면 새 변환이 실패합니다. | 사진을 **배포할 때 미리 변환**해 일반 파일로 제공하므로 이 한도를 전혀 쓰지 않습니다 (`scripts/optimize-images.mjs`). |
+| Supabase 무료 프로젝트는 7일간 사용이 없으면 일시정지된다 | 맞습니다. 정지되면 방명록 · 참석 여부가 멈춥니다. | Vercel 이 **하루 한 번** `/api/keep-alive` 를 불러 DB 를 조회합니다 (`vercel.json`). 방문자가 없어도 사용 기록이 남습니다. |
+
+알아 둘 점:
+
+- 자동 조회는 **Vercel 에 Supabase 환경 변수를 넣고 배포한 뒤부터** 동작합니다. 그 전에 Supabase 프로젝트만 만들어 두고 7일 넘게 방치하면 정지될 수 있습니다.
+- 그래도 정지되었다면(Supabase 가 메일로 알려 줍니다) 대시보드에서 **Restore project** 를 누르면 데이터 그대로 복구됩니다. 청첩장 자체는 정지 중에도 정상적으로 보이고 방명록 · 참석 여부만 잠시 멈춥니다.
+- Supabase 무료 계정은 동시에 켜 둘 수 있는 프로젝트가 2개입니다.
+- Vercel 무료 요금제는 개인 · 비상업 용도 전용이며 월 전송량 100GB 입니다. 청첩장 용도로는 충분합니다.
+- 자동 조회가 잘 되는지는 Vercel 프로젝트의 Settings → Cron Jobs 또는 `https://내주소/api/keep-alive` 를 열어 `"ok":true` 가 나오는지로 확인합니다.
+
 ## 개발
 
 ```bash
@@ -100,6 +118,7 @@ npm run lint
 npm run typecheck
 npm run build
 npm run placeholders # 임시 이미지 다시 만들기
+npm run images       # 크기별 사진 다시 만들기 (dev · build 때 자동 실행)
 ```
 
 ## Vercel 배포
@@ -119,7 +138,9 @@ src/config/types.ts        설정 항목 설명
 src/app/                   페이지 · 메타데이터 · 전역 스타일(색, 종이 질감, 봉투 애니메이션)
 src/components/sections/   섹션별 화면
 src/components/ui/         공통 부품 (사진, 접이식, 아래에서 올라오는 창, 장식)
-public/images/             사진
+public/images/             사진 (원본)
+scripts/optimize-images.mjs  배포할 때 크기별 사진 생성 → public/_img (커밋하지 않음)
+src/app/api/keep-alive/    Supabase 일시정지 방지용 주소 (vercel.json 이 하루 한 번 호출)
 supabase/schema.sql        테이블 · RLS 정책
 ```
 

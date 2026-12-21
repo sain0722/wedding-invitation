@@ -26,7 +26,9 @@
 ## 구조 메모
 
 - 화면 폭은 `max-w-[430px]` 가운데 정렬. 360~430px 에서 가로 스크롤이 생기면 안 됩니다.
-- 사진은 반드시 `components/ui/Photo.tsx` 로 그립니다 (next/image 최적화 + `photos.grayscale` 흑백 처리).
+- 사진은 반드시 `components/ui/Photo.tsx` 로 그립니다 (next/image + `photos.grayscale` 흑백 처리).
+- 이미지 최적화는 Vercel 변환 기능이 아니라 **빌드 시 사전 생성**입니다: `scripts/optimize-images.mjs` 가 `public/images` → `public/_img/<이름>-<너비>.webp` 를 만들고 `src/lib/image-loader.ts` 가 그 주소를 돌려줍니다. 너비 목록은 `image-widths.json` 한 곳. 무료 한도 초과로 사진이 깨지지 않게 하려는 것이니 기본 로더로 되돌리지 마세요.
+- `vercel.json` 의 cron 이 하루 한 번 `/api/keep-alive` 를 불러 Supabase 무료 프로젝트의 7일 미사용 일시정지를 막습니다. 지우지 마세요. Hobby 요금제는 cron 을 하루 1회까지만 허용합니다.
 - 화면을 덮는 창(`Sheet`, 갤러리 크게 보기)은 `createPortal` 로 body 에 그립니다. `Reveal` 안쪽은 transform 때문에 `position: fixed` 가 어긋납니다.
 - 현재 시각을 쓰는 화면(`Countdown`)은 서버에서 빈 값으로 그리고 브라우저에서 채웁니다 (`useSyncExternalStore`).
 - Supabase 키가 없으면 `hasSupabase` 가 false → 방명록·참석 폼이 안내와 함께 비활성. 카카오 키가 없으면 `hasKakao` 가 false → 지도 대신 주소, 공유는 기본 공유 창.
