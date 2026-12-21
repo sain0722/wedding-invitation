@@ -9,15 +9,15 @@ function ParentsRow({ person }: { person: Person }) {
   const parents = [person.father, person.mother].filter((p) => p !== undefined);
   return (
     <div className="grid grid-cols-[1fr_auto] items-baseline gap-x-3">
-      <span className="text-right tracking-[0.12em] text-ink-faint">
+      <span className="text-right text-ink-faint">
         {parents.map((p, i) => (
-          <span key={p.name}>
-            {i > 0 && " · "}
+          <span key={i}>
+            {i > 0 && ", "}
             {p.deceased && <span className="mr-0.5 text-[12px]">故</span>}
-            {p.name}
+            <span className="tracking-[0.12em]">{p.name}</span>
           </span>
         ))}
-        <span className="ml-1 tracking-normal">의 {person.relation}</span>
+        <span>의 {person.relation}</span>
       </span>
       <span className="min-w-[3.2em] text-left font-medium">{person.name}</span>
     </div>
